@@ -9,6 +9,8 @@ yanked = "deny"
 ignore = [
   { id = "RUSTSEC-2023-0071", reason = "rsa via openidconnect: the Marvin attack needs private-key decryption or signing; magicshell only verifies the provider's ID-token signatures with public keys and authenticates with client_secret. Private keys exist only in the tests' fake provider." },
   { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 via p256 0.13/p384 0.13 via jsonwebtoken, a dev-dependency of the tests' fake provider only; it is not in the server build (openidconnect uses p256 0.14 with crypto-bigint 0.7, which is fixed). Elliptic-curve code for ID-token signature verification handles only public keys and public data." },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained: a notice, not a vulnerability, with no fixed release. magicshell does not depend on it directly; it arrives through oauth2 and openidconnect, which use it for token expiry timestamps. Drop this when they move off chrono." },
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 via ed25519-dalek 2.2 via jsonwebtoken, a dev-dependency of the tests' fake provider only; it is not in the server build. No 4.x release fixes it; drop this once jsonwebtoken moves to ed25519-dalek 3 / curve25519-dalek 5." },
   { id = "RUSTSEC-2026-0459", reason = "Exposure needs an attacker-written database file plus -wal file opened by the process; magicshell opens only its own database inside its private data directory (created 0700, UMask=0077 under DynamicUser)." },
 ]
 
